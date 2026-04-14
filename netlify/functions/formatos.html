@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Copyx — Formatos de video</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#0066FF;--accent2:#00C2FF;--dark:#080D1A;--navy:#0D1526;
+  --card:#0F1C30;--border:#1A2D45;--text:#F0F4FF;--muted:#7A90B0;
+  --green:#00E5A0;--gold:#F5A623;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--dark);color:var(--text);min-height:100vh}
+.app{max-width:700px;margin:0 auto;padding:1.5rem 1rem}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:1.5rem;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:20px;height:20px}
+.logo-name{font-size:20px;font-weight:700;letter-spacing:-0.5px}
+.logo-name em{color:var(--accent2);font-style:normal}
+.back-home{font-size:13px;color:var(--muted);cursor:pointer;padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:transparent;text-decoration:none;transition:all .15s}
+.back-home:hover{color:var(--text);border-color:var(--accent2)}
+
+.page-title{font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px}
+.page-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:2rem}
+
+.fmt-section{margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--border)}
+.fmt-section:last-child{border-bottom:none}
+.fmt-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:1.25rem}
+.fmt-num{width:40px;height:40px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:white;flex-shrink:0}
+.fmt-info{}
+.fmt-name{font-size:18px;font-weight:700;letter-spacing:-0.3px;margin-bottom:4px}
+.fmt-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+.how-to-film{background:rgba(0,102,255,.06);border:1px solid rgba(0,102,255,.15);border-radius:10px;padding:12px 14px;margin-bottom:1.25rem;font-size:13px;color:#6EB3FF;line-height:1.6}
+.how-to-film strong{color:var(--accent2)}
+
+.platform-tabs{display:flex;gap:8px;margin-bottom:12px}
+.ptab{padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all .15s}
+.ptab:hover{border-color:var(--accent2);color:var(--text)}
+.ptab.active{background:var(--accent);border-color:var(--accent);color:white}
+
+.video-panels .panel{display:none}
+.video-panels .panel.active{display:block}
+
+.embed-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:1.25rem;min-height:400px;display:flex;align-items:center;justify-content:center;padding:1rem}
+.embed-wrap iframe{border:none;border-radius:8px;max-width:100%}
+.embed-wrap blockquote{margin:0 auto}
+
+.metrics-note{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green);margin-bottom:1.25rem}
+.metrics-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.guion-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1.25rem}
+.guion-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.guion-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.copy-btn{font-size:12px;padding:5px 14px;background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;transition:all .15s}
+.copy-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+.guion-text{font-size:13px;color:var(--text);line-height:1.9;white-space:pre-wrap}
+.ts{color:var(--accent2);font-size:12px;font-weight:700}
+.kw{color:var(--gold);font-weight:700;background:rgba(245,166,35,.1);padding:1px 5px;border-radius:4px}
+.expert{color:#9FE1CB;font-weight:600}
+.interviewer{color:#B5D4F4;font-weight:600}
+.voz{color:#F4C0D1;font-weight:600;font-style:italic}
+
+.cta-btn{width:100%;padding:13px;background:var(--accent);border:none;border-radius:10px;font-size:15px;font-weight:700;color:white;cursor:pointer;transition:all .15s;letter-spacing:-0.2px}
+.cta-btn:hover{background:#0055DD;transform:translateY(-1px)}
+
+.external-link-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;margin-bottom:1rem;text-decoration:none;cursor:pointer;transition:all .15s;display:flex}
+.external-link-card:hover{border-color:var(--accent2);background:#0A1F35}
+.ext-icon{flex-shrink:0}
+.ext-info{flex:1}
+.ext-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
+.ext-sub{font-size:12px;color:var(--muted);line-height:1.4}
+.ext-btn{padding:10px 20px;background:var(--accent);border-radius:8px;color:white;font-size:13px;font-weight:600;text-decoration:none;flex-shrink:0;transition:all .15s;pointer-events:none}
+.external-link-card:hover .ext-btn{background:#0055DD}
+</style>
+</head>
+<body>
+<div style="background:rgba(245,166,35,.12);border-bottom:1px solid rgba(245,166,35,.25);padding:8px 1rem;text-align:center;font-size:12px;color:#F5A623;display:flex;align-items:center;justify-content:center;gap:8px">
+  <div style="width:6px;height:6px;border-radius:50%;background:#F5A623;flex-shrink:0"></div>
+  <span>Copyx está en <strong>Beta</strong> — acceso gratuito por tiempo limitado · Comparte tu feedback y ayúdanos a mejorar</span>
+</div>
+<div class="app">
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="2" width="13" height="16" rx="2" stroke="white" stroke-width="1.5" fill="white" fill-opacity=".1"/><line x1="6" y1="7" x2="13" y2="7" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="10" x2="13" y2="10" stroke="white" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="13" x2="10" y2="13" stroke="white" stroke-width="1.5" stroke-linecap="round"/><circle cx="19" cy="17" r="5" fill="#00E5A0"/><text x="19" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#080D1A">$</text></svg></div>
+      <div><div class="logo-name">Copy<em>x</em></div></div>
+    </div>
+    <a class='back-home' href='/'>← Volver a la app</a>
+  </div>
+
+  <div class="page-title">Los 4 formatos de video</div>
+  <div class="page-sub">Estos son los formatos de grabación validados con más de 50M de vistas reales. Mira cada video, ve las métricas en vivo y lee el guión exacto que se usó para grabarlo.</div>
+
+  <!-- FORMATO 1: ENTREVISTA REAL -->
+  <div class="fmt-section">
+    <div class="fmt-header">
+      <div class="fmt-num">1</div>
+      <div class="fmt-info">
+        <div class="fmt-name">Entrevista real entre dos personas</div>
+        <div class="fmt-desc">Dos personas en cámara. El entrevistador hace preguntas desde la ignorancia del cliente y el experto responde con autoridad. El plano cambia según quién habla.</div>
+      </div>
+    </div>
+    <div class="how-to-film"><strong>Cómo se graba:</strong> Dos personas frente a frente. Se graba con dos cámaras o con una sola que se mueve. El entrevistador nunca vende — solo pregunta. El experto es quien cierra con el CTA.</div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <div style="background:#0066FF;color:white;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600">TikTok</div>
+      <div style="font-size:12px;color:#7A90B0">Video con métricas en vivo</div>
+    </div>
+    <div class="video-panels" id="fmt1">
+      <div class="panel active" id="fmt1-tiktok">
+        <div class="metrics-note"><div class="metrics-dot"></div>Métricas en vivo — interacciones reales</div>
+        <div class="embed-wrap">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@fufrapu/video/7461003896173956358" data-video-id="7461003896173956358" style="max-width:605px;min-width:325px"><section></section></blockquote>
+        </div>
+      <div style="background:#0F1C30;border:1px solid #1A2D45;border-radius:12px;padding:1rem;margin-bottom:12px">
+        <div style="font-size:11px;color:#7A90B0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Resultados reales de este video</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#F5A623">431K</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">vistas</div>
+        </div><div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#00E5A0">5,720</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">comentarios</div>
+        </div>
+        <div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#00C2FF">11,700</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">likes</div>
+        </div>
+        </div>
+        <div style="font-size:11px;color:#7A90B0;text-align:center;padding:5px;background:#080D1A;border-radius:6px">Suma de Instagram + Facebook · Solo este ejemplo</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem">
+        <a href="https://www.instagram.com/reel/DE8XN9HBw0i/" target="_blank" rel="noopener noreferrer" style="background:#0F1C30;border:1px solid #E1306C;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;text-decoration:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E1306C" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#E1306C"/></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#F0F4FF">Ver en Instagram</div>
+            <div style="font-size:11px;color:#E1306C;margin-top:2px">Ver interacciones ↗</div>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/share/r/19rg69Fru9/" target="_blank" rel="noopener noreferrer" style="background:#0F1C30;border:1px solid #1877F2;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;text-decoration:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" fill-opacity=".15" stroke="#1877F2" stroke-width="1.5"/><path d="M13 21v-8h2.5l.5-3H13V8.5c0-.8.4-1.5 1.5-1.5H16V4.5S15 4 13.5 4C11 4 10 5.8 10 7.5V10H7.5v3H10v8" stroke="#1877F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#F0F4FF">Ver en Facebook</div>
+            <div style="font-size:11px;color:#1877F2;margin-top:2px">Ver interacciones ↗</div>
+          </div>
+        </a>
+      </div>
+      </div>
+      <div class="panel" id="fmt1-ig">
+        <div class="metrics-note"><div class="metrics-dot"></div>Toca para ver métricas reales en Instagram</div>
+        <a href="https://www.instagram.com/reel/DE8XN9HBw0i/" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
+          <div style="background:#0F1C30;border:2px solid #E1306C;border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;transition:all .15s;margin-bottom:1rem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E1306C" stroke-width="1.5" fill="#E1306C" fill-opacity=".1"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#E1306C"/></svg>
+            <div style="flex:1">
+              <div style="font-size:15px;font-weight:700;color:#F0F4FF;margin-bottom:4px">Ver en Instagram</div>
+              <div style="font-size:12px;color:#7A90B0;line-height:1.4">Likes, comentarios y vistas reales en tiempo real</div>
+              <div style="font-size:12px;color:#E1306C;margin-top:6px;font-weight:600">Toca aquí para abrir ↗</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+      <div class="panel" id="fmt1-fb">
+        <div class="metrics-note"><div class="metrics-dot"></div>Toca para ver métricas reales en Facebook</div>
+        <a href="https://www.facebook.com/share/r/19rg69Fru9/" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
+          <div style="background:#0F1C30;border:2px solid #1877F2;border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;transition:all .15s;margin-bottom:1rem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" fill-opacity=".1" stroke="#1877F2" stroke-width="1.5"/><path d="M13 21v-8h2.5l.5-3H13V8.5c0-.8.4-1.5 1.5-1.5H16V4.5S15 4 13.5 4C11 4 10 5.8 10 7.5V10H7.5v3H10v8" stroke="#1877F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div style="flex:1">
+              <div style="font-size:15px;font-weight:700;color:#F0F4FF;margin-bottom:4px">Ver en Facebook</div>
+              <div style="font-size:12px;color:#7A90B0;line-height:1.4">Likes, comentarios y vistas reales en tiempo real</div>
+              <div style="font-size:12px;color:#1877F2;margin-top:6px;font-weight:600">Toca aquí para abrir ↗</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div class="guion-box">
+      <div class="guion-header">
+        <span class="guion-label">Guión usado en este video</span>
+        <button class="copy-btn" onclick="copyGuion('g1')">Copiar</button>
+      </div>
+      <div class="guion-text" id="g1"><span class="ts">[0:00]</span> <span class="interviewer">Entrevistador:</span> ¿Por qué los negocios de malteadas no usan las bases en polvo?
+<span class="ts">[0:03]</span> <span class="expert">Experto:</span> Porque los emprendedores piensan que la única forma es con helado.
+<span class="ts">[0:05]</span> <span class="interviewer">Entrevistador:</span> ¿O sea que no es la única forma?
+<span class="ts">[0:06]</span> <span class="expert">Experto:</span> A ver Juan, ¿cómo cree usted que las empresas como Cremelado o Colombina fabrican el helado y que luego se lo venden al emprendedor?
+<span class="ts">[0:12]</span> <span class="interviewer">Entrevistador:</span> Pues me imagino que con leche y frutas, ¿no?
+<span class="ts">[0:13]</span> <span class="expert">Experto:</span> Ja, ja, ja. Juan, eso es lo que piensa la mayoría de las personas, así que guarda este video y compártelo con alguien que venda malteadas, porque puede...
+<span class="ts">[0:19]</span> <span class="interviewer">Entrevistador:</span> No, no, no, no puede.
+<span class="ts">[0:20]</span> <span class="expert">Experto:</span> En realidad esas empresas también usan bases en polvo para fabricar el helado y luego se lo venden al emprendedor, quien debe mantenerlo en óptimas condiciones con equipos costosos y pagando altos gastos de electricidad para evitar que se dañe.
+<span class="ts">[0:31]</span> <span class="interviewer">Entrevistador:</span> ¡Guau! Eso no lo sabía.
+<span class="ts">[0:32]</span> <span class="expert">Experto:</span> Ahora vámonos a la preparación. Los negocios hacen las malteadas con helado, fruta, azúcar, esencia, leche líquida, leche en polvo, hielo y algunos ingredientes más. Todo eso lo mezclan y el resultado es una bebida líquida.
+<span class="ts">[0:41]</span> <span class="interviewer">Entrevistador:</span> ¿O sea que en pocas palabras es como poner a congelar una bolsa con agua para luego esperar a que se congele y así poder tomarla?
+<span class="ts">[0:47]</span> <span class="expert">Experto:</span> ¡Exacto! Estás haciendo doble trabajo. La solución es simple: las bases en polvo para malteadas. Con solo leche, hielo y la base en polvo puedes preparar una malteada deliciosa en cuestión de minutos.
+<span class="ts">[0:58]</span> <span class="expert">Experto:</span> Y lo mejor de todo es que vienen sobres prácticos que rinden para un vaso de hasta 16 onzas. Entonces Juan, si vemos que el resultado es el mismo, ¿cuál cree usted que es el más fácil y rentable?
+<span class="ts">[1:08]</span> <span class="interviewer">Entrevistador:</span> Pues obviamente la base en polvo para malteadas. ¿Para qué voy a comprarle helado si luego lo voy a tener que convertir en líquido en la licuadora?
+<span class="ts">[1:19]</span> <span class="expert">Experto:</span> Y si usted está pasando por esta situación, ya conoce la solución. Escriba la palabra <span class="kw">MUESTRAS</span> y te enviaremos una muestra gratis.</div>
+    </div>
+    <button class="cta-btn" onclick="window.location.href='/'">Generar mi guión con este formato →</button>
+  </div>
+
+  <!-- FORMATO 2: FALSA ENTREVISTA -->
+  <div class="fmt-section">
+    <div class="fmt-header">
+      <div class="fmt-num" style="background:#0F6E56">2</div>
+      <div class="fmt-info">
+        <div class="fmt-name">Falsa entrevista — voz en off</div>
+        <div class="fmt-desc">Solo el experto aparece en cámara. Responde preguntas de un entrevistador que no se ve — su voz se escucha en off. El experto mira hacia distintos lados como si escuchara al entrevistador.</div>
+      </div>
+    </div>
+    <div class="how-to-film"><strong>Cómo se graba:</strong> Solo el experto frente a cámara. El entrevistador graba su voz por separado o desde fuera del plano. En edición se mezclan las voces. El experto mira hacia el lado donde "escucha" la pregunta.</div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <div style="background:#0066FF;color:white;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600">TikTok</div>
+      <div style="font-size:12px;color:#7A90B0">Video con métricas en vivo</div>
+    </div>
+    <div class="video-panels" id="fmt2">
+      <div class="panel active" id="fmt2-tiktok">
+        <div class="metrics-note"><div class="metrics-dot"></div>Métricas en vivo — interacciones reales</div>
+        <div class="embed-wrap">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@fufrapu/video/7621357712848227605" data-video-id="7621357712848227605" style="max-width:605px;min-width:325px"><section></section></blockquote>
+        </div>
+      <div style="background:#0F1C30;border:1px solid #1A2D45;border-radius:12px;padding:1rem;margin-bottom:12px">
+        <div style="font-size:11px;color:#7A90B0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Resultados reales de este video</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#00E5A0">450</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">comentarios</div>
+        </div>
+        <div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#00C2FF">470</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">likes</div>
+        </div>
+        </div>
+        <div style="font-size:11px;color:#7A90B0;text-align:center;padding:5px;background:#080D1A;border-radius:6px">Suma de Instagram + Facebook · Solo este ejemplo</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem">
+        <a href="https://www.instagram.com/reel/DV2AABLgE46/" target="_blank" rel="noopener noreferrer" style="background:#0F1C30;border:1px solid #E1306C;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;text-decoration:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E1306C" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#E1306C"/></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#F0F4FF">Ver en Instagram</div>
+            <div style="font-size:11px;color:#E1306C;margin-top:2px">Ver interacciones ↗</div>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/share/r/1DdMvKPt56/" target="_blank" rel="noopener noreferrer" style="background:#0F1C30;border:1px solid #1877F2;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;text-decoration:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" fill-opacity=".15" stroke="#1877F2" stroke-width="1.5"/><path d="M13 21v-8h2.5l.5-3H13V8.5c0-.8.4-1.5 1.5-1.5H16V4.5S15 4 13.5 4C11 4 10 5.8 10 7.5V10H7.5v3H10v8" stroke="#1877F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#F0F4FF">Ver en Facebook</div>
+            <div style="font-size:11px;color:#1877F2;margin-top:2px">Ver interacciones ↗</div>
+          </div>
+        </a>
+      </div>
+      </div>
+      <div class="panel" id="fmt2-ig">
+        <div class="metrics-note"><div class="metrics-dot"></div>Toca para ver métricas reales en Instagram</div>
+        <a href="https://www.instagram.com/reel/DV2AABLgE46/" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
+          <div style="background:#0F1C30;border:2px solid #E1306C;border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;transition:all .15s;margin-bottom:1rem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E1306C" stroke-width="1.5" fill="#E1306C" fill-opacity=".1"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#E1306C"/></svg>
+            <div style="flex:1">
+              <div style="font-size:15px;font-weight:700;color:#F0F4FF;margin-bottom:4px">Ver en Instagram</div>
+              <div style="font-size:12px;color:#7A90B0;line-height:1.4">Likes, comentarios y vistas reales en tiempo real</div>
+              <div style="font-size:12px;color:#E1306C;margin-top:6px;font-weight:600">Toca aquí para abrir ↗</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+      <div class="panel" id="fmt2-fb">
+        <div class="metrics-note"><div class="metrics-dot"></div>Toca para ver métricas reales en Facebook</div>
+        <a href="https://www.facebook.com/share/r/1DdMvKPt56/" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
+          <div style="background:#0F1C30;border:2px solid #1877F2;border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;transition:all .15s;margin-bottom:1rem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" fill-opacity=".1" stroke="#1877F2" stroke-width="1.5"/><path d="M13 21v-8h2.5l.5-3H13V8.5c0-.8.4-1.5 1.5-1.5H16V4.5S15 4 13.5 4C11 4 10 5.8 10 7.5V10H7.5v3H10v8" stroke="#1877F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div style="flex:1">
+              <div style="font-size:15px;font-weight:700;color:#F0F4FF;margin-bottom:4px">Ver en Facebook</div>
+              <div style="font-size:12px;color:#7A90B0;line-height:1.4">Likes, comentarios y vistas reales en tiempo real</div>
+              <div style="font-size:12px;color:#1877F2;margin-top:6px;font-weight:600">Toca aquí para abrir ↗</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div class="guion-box">
+      <div class="guion-header">
+        <span class="guion-label">Guión usado en este video</span>
+        <button class="copy-btn" onclick="copyGuion('g2')">Copiar</button>
+      </div>
+      <div class="guion-text" id="g2"><span class="ts">[0:00]</span> <span class="voz">🎤 Voz en off:</span> Tener un negocio de malteadas y frappés en 2026... ¿de verdad sigue siendo rentable?
+<span class="ts">[0:04]</span> <span class="expert">Experto:</span> Sí. Pero no con la forma tradicional.
+<span class="ts">[0:07]</span> <span class="voz">🎤 Voz en off:</span> ¿Qué es lo que hoy más daña la rentabilidad?
+<span class="ts">[0:10]</span> <span class="expert">Experto:</span> Preparar con demasiados ingredientes, perder tiempo en cada bebida y depender de equipos como congeladores.
+<span class="ts">[0:15]</span> <span class="voz">🎤 Voz en off:</span> Directo: ¿helado o bases en polvo?
+<span class="ts">[0:17]</span> <span class="expert">Experto:</span> Para un negocio en 2026, bases en polvo.
+<span class="ts">[0:20]</span> <span class="voz">🎤 Voz en off:</span> ¿Por qué?
+<span class="ts">[0:21]</span> <span class="expert">Experto:</span> Porque reduces pasos, reduces desperdicio y haces que cualquier empleado prepare igual.
+<span class="ts">[0:28]</span> <span class="voz">🎤 Voz en off:</span> Entonces... ¿el problema no es vender malteadas?
+<span class="ts">[0:31]</span> <span class="expert">Experto:</span> No. El problema es seguir usando un sistema que ya no se ajusta a los costos de hoy.
+<span class="ts">[0:36]</span> <span class="voz">🎤 Voz en off:</span> ¿Y cuál es la forma rentable de prepararlas hoy?
+<span class="ts">[0:39]</span> <span class="expert">Experto:</span> Simplificando la preparación con bases en polvo para malteadas y frappés. Menos ingredientes, menos tiempo por bebida, menos errores, mejor control del inventario.
+<span class="ts">[0:50]</span> <span class="voz">🎤 Voz en off:</span> ¿Qué marca usas tú?
+<span class="ts">[0:52]</span> <span class="expert">Experto:</span> Las bases en polvo de Fufrapu. Cada sobre rinde para un vaso de hasta 16 onzas, mantiene siempre la misma textura y el mismo sabor, y cualquier empleado puede prepararlo igual.
+<span class="ts">[1:03]</span> <span class="voz">🎤 Voz en off:</span> ¿Y si quiero ver cómo se preparan antes de comprar?
+<span class="ts">[1:06]</span> <span class="expert">Experto:</span> Fufrapu hace transmisiones en vivo todos los días en TikTok donde muestran las preparaciones y ofrecen beneficios exclusivos.
+<span class="ts">[1:14]</span> <span class="voz">🎤 Voz en off:</span> ¿Y si no alcanzo a entrar al live?
+<span class="ts">[1:16]</span> <span class="expert">Experto:</span> Escribe <span class="kw">CATÁLOGO</span> en los comentarios y te enviamos los sabores y precios de las bases en polvo de Fufrapu.</div>
+    </div>
+    <button class="cta-btn" onclick="window.location.href='/'">Generar mi guión con este formato →</button>
+  </div>
+
+  <!-- FORMATO 3: HABLA A CÁMARA -->
+  <div class="fmt-section">
+    <div class="fmt-header">
+      <div class="fmt-num" style="background:#854F0B">3</div>
+      <div class="fmt-info">
+        <div class="fmt-name">Habla a cámara</div>
+        <div class="fmt-desc">Una sola persona habla directo al espectador. Ideal para comparaciones VS, mostrar números con tablero, o revelar un secreto de la industria. El más fácil de grabar.</div>
+      </div>
+    </div>
+    <div class="how-to-film"><strong>Cómo se graba:</strong> Una persona sola frente a cámara. Puede usar un tablero detrás para mostrar números o comparaciones. Habla directo a la lente como si le hablara a una sola persona.</div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <div style="background:#0066FF;color:white;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600">TikTok</div>
+      <div style="font-size:12px;color:#7A90B0">Video con métricas en vivo</div>
+    </div>
+    <div class="video-panels" id="fmt3">
+      <div class="panel active" id="fmt3-tiktok">
+        <div class="metrics-note"><div class="metrics-dot"></div>Métricas en vivo — interacciones reales</div>
+        <div class="embed-wrap">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@fufrapu/video/7581905215964630293" data-video-id="7581905215964630293" style="max-width:605px;min-width:325px"><section></section></blockquote>
+        </div>
+      <div style="background:#0F1C30;border:1px solid #1A2D45;border-radius:12px;padding:1rem;margin-bottom:12px">
+        <div style="font-size:11px;color:#7A90B0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Resultados reales de este video</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#00E5A0">7,890</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">comentarios</div>
+        </div>
+        <div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#00C2FF">7,300</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">likes</div>
+        </div>
+        </div>
+        <div style="font-size:11px;color:#7A90B0;text-align:center;padding:5px;background:#080D1A;border-radius:6px">Suma de Instagram + Facebook · Solo este ejemplo</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem">
+        <a href="https://www.instagram.com/reel/DO_0kHTESM3/" target="_blank" rel="noopener noreferrer" style="background:#0F1C30;border:1px solid #E1306C;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;text-decoration:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E1306C" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#E1306C"/></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#F0F4FF">Ver en Instagram</div>
+            <div style="font-size:11px;color:#E1306C;margin-top:2px">Ver interacciones ↗</div>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/share/r/1BeLy115St/" target="_blank" rel="noopener noreferrer" style="background:#0F1C30;border:1px solid #1877F2;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;text-decoration:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" fill-opacity=".15" stroke="#1877F2" stroke-width="1.5"/><path d="M13 21v-8h2.5l.5-3H13V8.5c0-.8.4-1.5 1.5-1.5H16V4.5S15 4 13.5 4C11 4 10 5.8 10 7.5V10H7.5v3H10v8" stroke="#1877F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#F0F4FF">Ver en Facebook</div>
+            <div style="font-size:11px;color:#1877F2;margin-top:2px">Ver interacciones ↗</div>
+          </div>
+        </a>
+      </div>
+      </div>
+      <div class="panel" id="fmt3-ig">
+        <div class="metrics-note"><div class="metrics-dot"></div>Toca para ver métricas reales en Instagram</div>
+        <a href="https://www.instagram.com/reel/DO_0kHTESM3/" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
+          <div style="background:#0F1C30;border:2px solid #E1306C;border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;transition:all .15s;margin-bottom:1rem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E1306C" stroke-width="1.5" fill="#E1306C" fill-opacity=".1"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#E1306C"/></svg>
+            <div style="flex:1">
+              <div style="font-size:15px;font-weight:700;color:#F0F4FF;margin-bottom:4px">Ver en Instagram</div>
+              <div style="font-size:12px;color:#7A90B0;line-height:1.4">Likes, comentarios y vistas reales en tiempo real</div>
+              <div style="font-size:12px;color:#E1306C;margin-top:6px;font-weight:600">Toca aquí para abrir ↗</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+      <div class="panel" id="fmt3-fb">
+        <div class="metrics-note"><div class="metrics-dot"></div>Toca para ver métricas reales en Facebook</div>
+        <a href="https://www.facebook.com/share/r/1BeLy115St/" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
+          <div style="background:#0F1C30;border:2px solid #1877F2;border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;transition:all .15s;margin-bottom:1rem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" fill-opacity=".1" stroke="#1877F2" stroke-width="1.5"/><path d="M13 21v-8h2.5l.5-3H13V8.5c0-.8.4-1.5 1.5-1.5H16V4.5S15 4 13.5 4C11 4 10 5.8 10 7.5V10H7.5v3H10v8" stroke="#1877F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div style="flex:1">
+              <div style="font-size:15px;font-weight:700;color:#F0F4FF;margin-bottom:4px">Ver en Facebook</div>
+              <div style="font-size:12px;color:#7A90B0;line-height:1.4">Likes, comentarios y vistas reales en tiempo real</div>
+              <div style="font-size:12px;color:#1877F2;margin-top:6px;font-weight:600">Toca aquí para abrir ↗</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div class="guion-box">
+      <div class="guion-header">
+        <span class="guion-label">Guión usado en este video</span>
+        <button class="copy-btn" onclick="copyGuion('g3')">Copiar</button>
+      </div>
+      <div class="guion-text" id="g3"><span class="ts">[0:00]</span> <span class="expert">Experto:</span> ¿Qué tan rentable es un negocio de malteadas y frappés?
+<span class="ts">[0:04]</span> <span class="expert">Experto:</span> Muchos arrancan emocionados: compran helado, congeladores, frutas, equipos costosos... para que al final las cuentas no den. Pero ¿por qué pasa esto? Porque el helado es un gasto silencioso: se derrite, exige electricidad constante y es muy difícil agregar la porción exacta para preparar una malteada.
+<span class="ts">[0:21]</span> <span class="expert">Experto:</span> Pero no te preocupes que la salida es simple. Guarda este video y mándaselo a ese amigo que quiere abrir una cafetería porque en menos de 1 minuto te voy a decir la verdad y la solución.
+<span class="ts">[0:30]</span> <span class="expert">Experto:</span> Copia el secreto que grandes marcas como Juan Valdez y Starbucks han perfeccionado durante años: crear bebidas con el mismo sabor y textura en cada preparación usando un producto que pocos conocen — las bases en polvo para malteadas y frappés.
+<span class="ts">[0:45]</span> <span class="expert">Experto:</span> Con solo hielo, leche y un sobre preparas un vaso de hasta 16 oz en menos de un minuto. No necesitas congeladores ni preocuparte por que algo se derrita. Cada porción rinde exacto — cualquier empleado lo prepara y siempre queda igual. Y vienen endulzadas con stevia, perfectas para clientes que piden algo más saludable.
+<span class="ts">[1:05]</span> <span class="expert">Experto:</span> Si quieres saber cuáles son los sabores y precios de Fufrapu para llevar tu cafetería a otro nivel, comenta la palabra <span class="kw">CATÁLOGO</span> y te lo envío ya mismo.</div>
+    </div>
+    <button class="cta-btn" onclick="window.location.href='/'">Generar mi guión con este formato →</button>
+  </div>
+
+  <!-- FORMATO 4: POV -->
+  <div class="fmt-section">
+    <div class="fmt-header">
+      <div class="fmt-num" style="background:#533AB7">4</div>
+      <div class="fmt-info">
+        <div class="fmt-name">POV — punto de vista</div>
+        <div class="fmt-desc">El entrevistador graba desde la altura de sus ojos — la cámara es su perspectiva. Solo se ve su mano cuando señala. El experto responde de frente. Crea una sensación de conversación íntima y real.</div>
+      </div>
+    </div>
+    <div class="how-to-film"><strong>Cómo se graba:</strong> El entrevistador sostiene el celular a la altura de sus ojos apuntando al experto. Solo su mano aparece en cámara cuando señala o gesticula. El experto mira directo a la cámara — que es el "ojo" del entrevistador.</div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <div style="background:#0066FF;color:white;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600">TikTok</div>
+      <div style="font-size:12px;color:#7A90B0">Video con métricas en vivo</div>
+    </div>
+    <div class="video-panels" id="fmt4">
+      <div class="panel active" id="fmt4-tiktok">
+        <div class="metrics-note"><div class="metrics-dot"></div>Métricas en vivo — interacciones reales</div>
+        <div class="embed-wrap">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@fufrapu/video/7592327370644688148" data-video-id="7592327370644688148" style="max-width:605px;min-width:325px"><section></section></blockquote>
+        </div>
+      <div style="background:#0F1C30;border:1px solid #1A2D45;border-radius:12px;padding:1rem;margin-bottom:12px">
+        <div style="font-size:11px;color:#7A90B0;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Resultados reales de este video</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#00E5A0">3,035</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">comentarios</div>
+        </div>
+        <div style="background:#080D1A;border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:20px;font-weight:700;color:#00C2FF">2,666</div>
+          <div style="font-size:11px;color:#7A90B0;margin-top:2px">likes</div>
+        </div>
+        </div>
+        <div style="font-size:11px;color:#7A90B0;text-align:center;padding:5px;background:#080D1A;border-radius:6px">Suma de Instagram + Facebook · Solo este ejemplo</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.25rem">
+        <a href="https://www.instagram.com/reel/DPXVkbagOzo/" target="_blank" rel="noopener noreferrer" style="background:#0F1C30;border:1px solid #E1306C;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;text-decoration:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E1306C" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#E1306C"/></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#F0F4FF">Ver en Instagram</div>
+            <div style="font-size:11px;color:#E1306C;margin-top:2px">Ver interacciones ↗</div>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/share/r/1CLCU4NRus/" target="_blank" rel="noopener noreferrer" style="background:#0F1C30;border:1px solid #1877F2;border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;text-decoration:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" fill-opacity=".15" stroke="#1877F2" stroke-width="1.5"/><path d="M13 21v-8h2.5l.5-3H13V8.5c0-.8.4-1.5 1.5-1.5H16V4.5S15 4 13.5 4C11 4 10 5.8 10 7.5V10H7.5v3H10v8" stroke="#1877F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#F0F4FF">Ver en Facebook</div>
+            <div style="font-size:11px;color:#1877F2;margin-top:2px">Ver interacciones ↗</div>
+          </div>
+        </a>
+      </div>
+      </div>
+      <div class="panel" id="fmt4-ig">
+        <div class="metrics-note"><div class="metrics-dot"></div>Toca para ver métricas reales en Instagram</div>
+        <a href="https://www.instagram.com/reel/DPXVkbagOzo/" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
+          <div style="background:#0F1C30;border:2px solid #E1306C;border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;transition:all .15s;margin-bottom:1rem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#E1306C" stroke-width="1.5" fill="#E1306C" fill-opacity=".1"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#E1306C"/></svg>
+            <div style="flex:1">
+              <div style="font-size:15px;font-weight:700;color:#F0F4FF;margin-bottom:4px">Ver en Instagram</div>
+              <div style="font-size:12px;color:#7A90B0;line-height:1.4">Likes, comentarios y vistas reales en tiempo real</div>
+              <div style="font-size:12px;color:#E1306C;margin-top:6px;font-weight:600">Toca aquí para abrir ↗</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+      <div class="panel" id="fmt4-fb">
+        <div class="metrics-note"><div class="metrics-dot"></div>Toca para ver métricas reales en Facebook</div>
+        <a href="https://www.facebook.com/share/r/1CLCU4NRus/" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none">
+          <div style="background:#0F1C30;border:2px solid #1877F2;border-radius:14px;padding:1.5rem;display:flex;align-items:center;gap:16px;transition:all .15s;margin-bottom:1rem">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" fill-opacity=".1" stroke="#1877F2" stroke-width="1.5"/><path d="M13 21v-8h2.5l.5-3H13V8.5c0-.8.4-1.5 1.5-1.5H16V4.5S15 4 13.5 4C11 4 10 5.8 10 7.5V10H7.5v3H10v8" stroke="#1877F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div style="flex:1">
+              <div style="font-size:15px;font-weight:700;color:#F0F4FF;margin-bottom:4px">Ver en Facebook</div>
+              <div style="font-size:12px;color:#7A90B0;line-height:1.4">Likes, comentarios y vistas reales en tiempo real</div>
+              <div style="font-size:12px;color:#1877F2;margin-top:6px;font-weight:600">Toca aquí para abrir ↗</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1877F2" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div class="guion-box">
+      <div class="guion-header">
+        <span class="guion-label">Guión usado en este video</span>
+        <button class="copy-btn" onclick="copyGuion('g4')">Copiar</button>
+      </div>
+      <div class="guion-text" id="g4"><span class="ts">[Hook]</span> <span style="color:var(--muted);font-size:12px;font-style:italic">Cámara en primera persona entrando a la cafetería. Se ve a Alexis detrás del mostrador.</span>
+<span class="ts">[0:00]</span> <span class="interviewer">Juan (POV):</span> Alexis, estoy pensando en montar un negocio de malteadas y frappés… ¿qué equipo necesito comprar?
+<span class="ts">[0:05]</span> <span class="expert">Experto:</span> Pues depende…
+<span class="ts">[0:07]</span> <span class="interviewer">Juan (POV):</span> ¿Cómo así? ¿Existen varias formas de montar un negocio de malteadas y frappés?
+
+<span class="ts">[0:12]</span> <span class="expert">Experto:</span> Claro. Mira, existen dos formas: una costosa y desordenada… y otra rentable y ordenada.
+<span class="ts">[0:18]</span> <span class="expert">Experto:</span> ¿Cuál quieres que te diga primero?
+<span class="ts">[0:20]</span> <span class="interviewer">Juan (POV):</span> Pues obviamente la rentable y ordenada.
+<span class="ts">[0:23]</span> <span class="expert">Experto:</span> Vale… pero primero te explico la costosa y desordenada para que entiendas por qué muchos negocios fracasan. Y si me esperas hasta el final… te doy una sorpresa.
+<span class="ts">[0:30]</span> <span class="interviewer">Juan (POV):</span> Me parece justo.
+
+<span class="ts">[0:32]</span> <span class="expert">Experto:</span> La manera costosa y desordenada es con helado: necesitas un congelador de más de $2 millones, neveras para frutas, jarabes, azúcar, toppings, recipientes, control de inventario y pagar más energía todo el día.
+<span class="ts">[0:44]</span> <span class="expert">Experto:</span> Y lo peor no es solo la inversión inicial — es que terminas perdiendo dinero porque el helado se derrite, la fruta se daña y no todas las porciones se aprovechan.
+<span class="ts">[0:52]</span> <span class="interviewer">Juan (POV):</span> Ufff, eso sí suena complicado.
+
+<span class="ts">[0:54]</span> <span class="interviewer">Juan (POV):</span> Bueno ¿y la forma rentable y ordenada?
+<span class="ts">[0:57]</span> <span class="expert">Experto:</span> En cambio, con bases en polvo como estas de Fufrapu — solo hielo, leche y un sobre — preparas una malteada o frappé en menos de un minuto. Rinde para un vaso de hasta 16 oz, viene endulzado con stevia, y no necesitas congeladores, frutas que se dañen ni gastos extras.
+
+<span class="ts">[1:10]</span> <span class="interviewer">Juan (POV):</span> ¿Y cómo hago para conocer los sabores y precios de Fufrapu?
+<span class="ts">[1:13]</span> <span class="expert">Experto:</span> Si vivís en Colombia y querés empezar tu negocio de malteadas y frappés — o ya tenés uno pero te cansaste de gastar millones en equipos — escribí la palabra <span class="kw">CATÁLOGO</span> y te enviamos todos los sabores y precios.
+<span class="ts">[1:22]</span> <span class="interviewer">Juan (POV):</span> Alexis ¿y la sorpresa?
+<span class="ts">[1:24]</span> <span class="expert">Experto:</span> La sorpresa es que seguís acá viendo el video… así que escribí <span class="kw">CATÁLOGO</span> de una vez.</div>
+    </div>
+    <button class="cta-btn" onclick="window.location.href='/'">Generar mi guión con este formato →</button>
+  </div>
+
+</div>
+
+<script async src="https://www.tiktok.com/embed.js"></script>
+
+
+
+</body>
+</html>
