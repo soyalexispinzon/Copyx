@@ -274,7 +274,7 @@ function icsDT(date, min){ let d = pd(date); d.setMinutes(min); return `${ds(d).
 function icsFor(a){
   const p = P(a.patientId)||{}, start = toMin(a.time), dur = +a.duration||60;
   const now = new Date(), stamp = now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-  const desc = [`Tratamiento: ${a.service}`, p.phone ? `Tel: ${p.phone}` : '', `Total: ${money(a.price)} · ${payState(a).t}${bal(a)>0 ? ' · Saldo ' + money(bal(a)) : ''}`, a.notes||''].filter(Boolean).join('\n');
+  const desc = [`Tratamiento: ${a.service}`, `Total: ${money(a.price)} · ${payState(a).t}${bal(a)>0 ? ' · Saldo ' + money(bal(a)) : ''}`, a.notes||''].filter(Boolean).join('\n');
   const L = ['BEGIN:VEVENT', `UID:${a.id}@luzdiaz-agenda`, `DTSTAMP:${stamp}`,
     `DTSTART:${icsDT(a.date,start)}`, `DTEND:${icsDT(a.date,start+dur)}`,
     `SUMMARY:${icsEsc('LD · ' + (p.name||'Paciente') + ' – ' + a.service)}`, `DESCRIPTION:${icsEsc(desc)}`];
@@ -291,8 +291,12 @@ function addToCalendar(list){
   list.forEach(a => a.cal = true); save();
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
   if (isIOS) {
-    const w = window.open('data:text/calendar;charset=utf-8,' + encodeURIComponent(text), '_blank');
-    if (w) return;
+    // El iPhone solo abre "Agregar al calendario" si el archivo viene de una dirección real:
+    // la función de Cloudflare (functions/luzdiaz/cal.js) devuelve este mismo texto como .ics
+    const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(text))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    window.open(new URL('cal?d=' + b64, location.href).href, '_blank');
+    toast('Se abre Safari: toca “Agregar” y vuelve a la app');
+    return;
   }
   const url = URL.createObjectURL(new Blob([text], {type:'text/calendar'}));
   const el = document.createElement('a'); el.href = url; el.download = list.length===1 ? 'cita.ics' : 'citas.ics';
